@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reproduction Types</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #fff7f7;
+      font-family: 'Raleway', sans-serif;
+      color: #6a4b4b;
+      transition: padding-right 0.3s ease-in-out;
+      padding-right: 0;
+    }
+
+    /* Header */
+    header {
+      background: #d67281;
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      border-bottom: 4px solid #f5a8a8;
+    }
+    header h1 {
+      font-size: 2em;
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 1em;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-around;
+      background: #d1dfce;
+      padding: 10px;
+      border-top: 2px solid #f7c8c8;
+      border-bottom: 2px solid #a6c49f;
+      border-radius: 0 0 15px 15px;
+    }
+
+    /* Section */
+    section {
+      padding: 20px 30px;
+      border-bottom: 1px dashed #eccccc;
+      background: #fff;
+      border-radius: 12px;
+      margin: 10px auto;
+      max-width: 900px;
+    }
+    section h2 {
+      background: #fcd6d6;
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 1.3em;
+    }
+    .display {
+      background: #fff7f7;
+      border: 1px solid #f5dcdc;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 10px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+        /* Image Box */
+    .image-box {
+      text-align: center;
+      margin: 15px 0;
+    }
+    .image-box img {
+      width: 60%;
+      max-width: 400px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .caption {
+      font-size: 0.85em;
+      color: #8a6e6e;
+      margin-top: 5px;
+    }
+
+    /* Two Images Side by Side */
+    .image-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+    .image-row .image-box img {
+      width: 90%;
+      max-width: 300px;
+    }
+    /* Quiz Section */
+    .quiz-section {
+      margin: 60px auto;
+      padding: 20px;
+      max-width: 700px;
+      background-color: #fff3f3;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+    .quiz-section h2 {
+      text-align: center;
+      font-size: 1.5em;
+      margin-bottom: 20px;
+      color: #a35c5c;
+    }
+
+    /* Flip Cards */
+    .flip-container {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .card {
+      background-color: #d1dfce;
+      border: 1px solid #b1d7b3;
+      width: 140px;
+      height: 90px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      perspective: 1000px;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      transition: transform 0.6s;
+      position: relative;
+      font-size: 0.9em;
+    }
+    .card .front, .card .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card .back {
+      background-color: #ffd3d3;
+      transform: rotateY(180deg);
+    }
+    .card:hover {
+      transform: rotateY(180deg) scale(1.05);
+    }
+
+    /* Quiz Button */
+    .quiz-button {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .quiz-button a {
+      display: inline-block;
+    }
+    .quiz-button button {
+      padding: 10px 18px;
+      font-size: 1em;
+      background-color: #f9b8b8;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #c95b6e;
+    }
+    .quiz-button button:hover {
+      background-color: #f39a9a;
+      transform: scale(1.05);
+    }
+
+    /* Nav Buttons */
+    .nav-btn {
+      background: #f1c2bd;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #d36f79;
+      transition: background 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: #e3afac;
+    }
+
+    /* Popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .popup-content {
+      background: #fff9f9;
+      border-radius: 15px;
+      padding: 20px;
+      width: 60%;
+      max-width: 700px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      animation: popIn 0.3s ease-out;
+    }
+
+    .popup-content h2 {
+      margin-top: 0;
+      text-align: center;
+      color: #d36f79;
+    }
+
+    .popup-content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .popup-content td {
+      border: 1px solid #f3b4ad;
+      padding: 10px;
+      border-radius: 5px;
+    }
+
+    .close-btn {
+      float: right;
+      font-size: 25px;
+      cursor: pointer;
+      color: #d36f79;
+    }
+
+    @keyframes popIn {
+      from {transform: scale(0.7); opacity: 0;}
+      to {transform: scale(1); opacity: 1;}
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🍓No Love Needed:🍓</h1>
+  <p>Asexual Strawberries Win Farmers’ Hearts</p>
+</header>
+
+<nav>
+  <button class="nav-btn" onclick="openPopup('referencePopup')">📋Reference</button>
+  <button class="nav-btn" onclick="openPopup('videoPopup')">📷Video</button>
+</nav>
+
+<section id="first">
+  <h2>What is Sexual Reproduction?</h2>
+  
+  <div class="image-box">
+    <img src="Gamete.webp" alt="Sexual Reproduction Image Top">
+    <div class="caption">(Microbe Notes, n.d.)</div>
+  </div>
+
+  <div class="display">
+    <p><b>Sexual reproduction</b> doesn’t always need two parents of different sexes. 
+    The key is <b>gametes and fertilization</b>. 
+    Gametes are the sex cells parents produce:</p>
+
+    <ol>
+      <li>In males, it’s <b>sperm</b>, made in the <b>testes</b>.</li>
+      <li>In females, it’s <b>eggs</b>, made in the <b>ovaries</b>.</li>
+    </ol>
+
+    <p style="margin-top: 15px;">
+    When reproduction happens, the <b>male gamete meets the female gamete</b>. 
+    This process is called <b>fertilization</b>.
+    </p>
+
+    <p>
+    The fertilized egg, also called a <b>zygote</b>, starts dividing again and again. 
+    Soon, it becomes a small ball of cells. 
+    Over time, this ball grows into an <b>embryo</b>, which eventually develops into a new individual.
+    </p>
+  </div>
+
+  <div class="image-box">
+    <img src="fertilization.png" alt="Sexual Reproduction Image Bottom">
+    <div class="caption">(PW, n.d.)</div>
+  </div>
+</section>
+
+<section id="second">
+  <h2>What is Asexual Reproduction?</h2>
+  <div class="display">
+    <p><b>In asexual reproduction, gametes are not needed in the process, nor is fertilization.</b> This reproduction produces offspring that are identical to the parent, and this is why they are called clones.</p>
+  </div>
+</section>
+
+<section id="third">
+  <h2>Difference of Asexual & Sexual</h2>
+  <div class="display">
+    <p>Sexual reproduction needs gametes and fertilization, while asexual reproduction does not. Asexual reproduction makes offspring that are the same as the parent, but sexual reproduction creates more variety. Strawberries reproduce in two ways: sexually through gametes and fertilization, and asexually through runners that grow new plants identical to the parent. <b>!Watch The Video In The Nav Bar!</b>
+.</p>
+  </div>
+  <div class="image-row">
+    <div class="image-box">
+      <img src="csm_Bumblebee-pollinating-strawberry_9ebebf3eb5.webp" alt="Sexual Reproduction Comparison">
+      <div class="caption">(Koppert, 2020)</div>
+    </div>
+    <div class="image-box">
+      <img src="asexual.svg" alt="Asexual Reproduction Comparison">
+      <div class="caption">(Nagwa, n.d.)</div>
+    </div>
+  </div>
+</section>
+
+<section id="fourth">
+  <h2>How Asexual Reproduction Helps Farmers</h2>
+  <div class="display">
+    <p>Asexual reproduction in farming means that all of the offspring are identical to the parent, leading to predictable traits of plants. With this reproduction, farmers can select plants with desirable traits like better flavor, pest resistance, or faster growth, and clone them asexually for consistent quality across crops.</p>
+  </div>
+</section>
+
+<section id="fifth">
+  <h2>How to Choose High-Quality Plants</h2>
+  <div class="display">
+    <p>Farmers inspect plant size, yield, resistance, and health, then reproduce the best ones using asexual methods to maintain those traits.</p>
+  </div>
+</section>
+
+<section class="quiz-section">
+  <h2>🧠 Test Yourself: Sexual or Asexual?</h2>
+  <div class="flip-container">
+    <div class="card">
+      <div class="front">Used by strawberries?</div>
+      <div class="back">Asexual 🍓</div>
+    </div>
+    <div class="card">
+      <div class="front">Involves gametes and fertilization?</div>
+      <div class="back">Sexual 👨‍👩‍👧</div>
+    </div>
+    <div class="card">
+      <div class="front">Produces clones?</div>
+      <div class="back">Asexual 🌱</div>
+    </div>
+  </div>
+  <div class="quiz-button">
+    <a href="quiz.html">
+      <button>🎯 Take the Reproduction Quiz!</button>
+    </a>
+  </div>
+</section>
+
+<!-- Video Popup -->
+<div id="videoPopup" class="popup">
+  <div class="popup-content">
+    <span class="close-btn" id="closeVideo">&times;</span>
+    <h2>Videos</h2>
+    <table style="width:100%; text-align:center;">
+      <tr>
+        <td style="padding:10px;">
+          <iframe width="300" height="170" src="WhatsApp Video 2025-08-25 at 22.04.17_075cc0e4.mp4" frameborder="0" allowfullscreen></iframe>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<!-- Reference Popup -->
+<div id="referencePopup" class="popup">
+  <div class="popup-content">
+    <span class="close-btn" id="closeReference">&times;</span>
+    <h2>References (APA Style)</h2>
+    <table>
+      <tr>
+        <td>Mader, Sylvia S. (2016). <i>Biology, Twelfth Edition (Ed. XII)</i>. New York, USA: Cannon International.</td>
+      </tr>
+      <tr>
+        <td>Senior, Kathryn. (1993). <i>The X-ray Picture Book Of Your Body</i>. England: Yayasan Pembaruan Administrasi Publik Indonesia (YPAPI).</td>
+      </tr>
+      <tr>
+        <td>Williams, Gareth. (2006). <i>New Biology For You, Revised Edition For All GCSE Examinations - RAK UMUM</i>. England: Nelson Thornes Ltd.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+<script>
+  function openPopup(id) {
+    document.getElementById(id).style.display = "flex";
+  }
+
+  function closePopup(id) {
+    document.getElementById(id).style.display = "none";
+  }
+
+  document.getElementById("closeVideo").addEventListener("click", () => closePopup("videoPopup"));
+  document.getElementById("closeReference").addEventListener("click", () => closePopup("referencePopup"));
+</script>
+
+</body>
+</html>

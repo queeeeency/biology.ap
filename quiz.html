@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reproduction Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Raleway', sans-serif;
+      margin: 0;
+      background-color: #fff7f7;
+      color: #6a4b4b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff9f9;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      max-width: 800px;
+      width: 90%;
+      border: 2px solid #f5dcdc;
+    }
+
+    h1 {
+      text-align: center;
+      color: #d67281;
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    .back-home {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      text-decoration: none;
+      background: #d1dfce;
+      color: #6a4b4b;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 0.9em;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .back-home:hover {
+      background: #a6c49f;
+      transform: scale(1.05);
+    }
+
+    .question {
+      background: #ffffff;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      border: 1px solid #f3b4ad;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .question h3 {
+      margin-bottom: 10px;
+      color: #d36f79;
+      font-size: 1.2em;
+    }
+
+    .options label {
+      display: block;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    button {
+      display: block;
+      margin: 25px auto 0;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      color: #fff;
+      background: #d67281;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background: #c95b6e;
+      transform: scale(1.05);
+    }
+
+    .result {
+      text-align: center;
+      font-size: 1.3em;
+      margin-top: 20px;
+      font-weight: bold;
+      color: #a35c5c;
+    }
+  </style>
+</head>
+<body>
+  <a href="index.html" class="back-home">← Back to Home</a>
+  <div class="container">
+    <h1>Reproduction Quiz</h1>
+    <div id="quiz"></div>
+    <button onclick="submitQuiz()">Submit Answers</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    const questions = [
+      { q: "Which reproduction uses two parents?", a: "Sexual", o: ["Asexual", "Sexual"] },
+      { q: "Which method produces clones?", a: "Asexual", o: ["Sexual", "Asexual"] },
+      { q: "Which is more common in flowering plants that use pollen?", a: "Sexual", o: ["Asexual", "Sexual"] },
+      { q: "Which reproduction allows for more variation?", a: "Sexual", o: ["Asexual", "Sexual"] },
+      { q: "Which method do farmers use to make sure all plants are the same?", a: "Asexual", o: ["Sexual", "Asexual"] },
+      { q: "Which can happen through cuttings or grafting?", a: "Asexual", o: ["Sexual", "Asexual"] },
+      { q: "Which involves gametes like sperm and egg?", a: "Sexual", o: ["Asexual", "Sexual"] },
+      { q: "Which is helpful for quickly reproducing many identical crops?", a: "Asexual", o: ["Sexual", "Asexual"] },
+      { q: "Which takes more time and energy?", a: "Sexual", o: ["Asexual", "Sexual"] },
+      { q: "Why do farmers prefer cloning good plants?", a: "To ensure all crops have the same quality", o: ["To make seeds cheaper", "To ensure all crops have the same quality"] },
+      { q: "What trait can farmers clone in plants?", a: "Pest resistance", o: ["Random mutations", "Pest resistance"] },
+      { q: "Which lets farmers avoid pollination and still get crops?", a: "Asexual", o: ["Sexual", "Asexual"] },
+      { q: "Why is sexual reproduction riskier for farmers?", a: "It can lead to unpredictable traits", o: ["It grows slower", "It can lead to unpredictable traits"] }
+    ];
+
+    function createQuiz() {
+      const container = document.getElementById('quiz');
+      questions.sort(() => 0.5 - Math.random());
+      questions.forEach((item, index) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'question';
+        
+        const title = document.createElement('h3');
+        title.textContent = `Q${index + 1}: ${item.q}`;
+        qDiv.appendChild(title);
+
+        const optDiv = document.createElement('div');
+        optDiv.className = 'options';
+
+        item.o.forEach(opt => {
+          const label = document.createElement('label');
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = `q${index}`;
+          input.value = opt;
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(" " + opt));
+          optDiv.appendChild(label);
+        });
+
+        qDiv.appendChild(optDiv);
+        container.appendChild(qDiv);
+      });
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      questions.forEach((item, index) => {
+        const answer = document.querySelector(`input[name="q${index}"]:checked`);
+        if (answer && answer.value === item.a) score++;
+      });
+      document.getElementById('result').textContent = `You got ${score} / ${questions.length} correct!`;
+    }
+
+    createQuiz();
+  </script>
+</body>
+</html>
